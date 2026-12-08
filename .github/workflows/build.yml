@@ -23,42 +23,12 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Preparar pasta www
+      - name: Preparar pasta www (versao Android)
         run: |
           mkdir -p www
-          cp index.html www/index.html
+          cp index-android.html www/index.html
 
       - name: Instalar dependencias
-        run: npm install
+        run: npm install --legacy-peer-deps
 
       - name: Criar projeto Android
-        run: npx cap add android
-
-      - name: Adicionar permissao de microfone
-        run: |
-          sed -i 's#</manifest>#    <uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />\n</manifest>#' android/app/src/main/AndroidManifest.xml
-
-      - name: Sincronizar
-        run: npx cap sync android
-
-      - name: Compilar APK
-        working-directory: android
-        run: |
-          chmod +x gradlew
-          ./gradlew assembleDebug
-
-      - name: Renomear APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk Nexo.apk
-
-      - name: Guardar APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: Nexo-APK
-          path: Nexo.apk
-
-      - name: Publicar Release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: apk-v${{ github.run_number }}
-          name: Nexo APK v${{ github.run_number }}
-          files: Nexo.apk
