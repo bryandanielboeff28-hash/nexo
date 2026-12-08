@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nexo</title>
+<meta name="claude:search" content="Nexo é um assistente de computador com visual futurista escuro. Mostra uma esfera de partículas brilhante, saudação com hora, caixa de comandos que responde com IA e por voz, atalhos de apps e uma lista de conexões. Funciona em celular, tablet e PC, com um modo leve para computadores fracos. Parecido com painéis de assistentes de IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#040a11;--panel:#0b1722b8;--solid:#0c1823;--line:#1b3442;--line2:#2d5566;--teal:#2de2c8;--ice:#6fb7ff;--tx:#e9f6f3;--mu:#8ea9b4;--grad:linear-gradient(135deg,#2de2c8,#6fb7ff);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;min-height:100vh;background:radial-gradient(800px 520px at 12% -8%,#0d3a46 0,transparent 60%),radial-gradient(700px 480px at 100% 4%,#14305a 0,transparent 58%),radial-gradient(600px 400px at 50% 110%,#0a2a30 0,transparent 60%),var(--bg);background-attachment:fixed;color:var(--tx);font-family:Sora,system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:300;line-height:1.55}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.chip,.cmd input,.app,.sheet,li,.log div,.tabs{background:var(--panel);border:1px solid var(--line);box-shadow:inset 0 1px 0 #ffffff0a;-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px}
+.top>div:last-child{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.brand{display:flex;align-items:center;font-weight:600;letter-spacing:.22em;font-size:1rem}
+.brand i{width:10px;height:10px;margin-right:10px;border-radius:50%;background:var(--grad);box-shadow:0 0 14px #2de2c8aa}
+.chip{min-height:40px;padding:0 16px;border-radius:20px;cursor:pointer;font-size:.82rem;transition:border-color .2s,color .2s}
+.chip:hover{border-color:var(--teal)}
+.chip[aria-pressed=true]{border-color:var(--teal);color:var(--teal)}
+main{padding:0 20px 104px;max-width:1280px;margin:0 auto}
+.pane{display:none}.pane.on{display:block}
+h2{font-weight:600;font-size:1.15rem;margin:10px 0 16px}
+.hello{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:8px 0 0}
+.hi{margin:0;color:var(--mu);font-size:.95rem}
+h1{margin:0;font-weight:300;font-size:clamp(2rem,6vw,3.2rem);line-height:1.12;letter-spacing:-.01em}
+#nm{border-bottom:1px dashed var(--line2);outline-offset:6px;border-radius:4px}
+#clock{margin:6px 0 0;color:var(--mu);font-size:.9rem}
+#clock::first-letter{text-transform:uppercase}
+.sun{flex:none;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#ffe9a8,#ffb23d 55%,#c8741a);box-shadow:0 0 44px 10px #ffae3d44}
+.sun.night{background:radial-gradient(circle at 35% 35%,#eef3ff,#9db4e8 60%,#5b6fa8);box-shadow:0 0 36px 8px #9db4e83a}
+.stage{position:relative;width:min(100%,520px);aspect-ratio:1;margin:6px auto}
+.stage::before{content:"";position:absolute;inset:4%;border-radius:50%;background:radial-gradient(circle,#2de2c82e 0,#6fb7ff12 48%,transparent 70%);filter:blur(8px)}
+.stage::after{content:"";position:absolute;inset:14%;border-radius:50%;border:1px solid var(--teal);opacity:0;pointer-events:none}
+.stage.hear::after{opacity:.55}
+#orb,.orbfall{position:absolute;inset:0;width:100%;height:100%}
+.orbfall{display:none;margin:auto;inset:14%;width:72%;height:72%;border-radius:50%;background:radial-gradient(circle at 38% 32%,#2de2c870,#0d3f45 55%,#061820);border:1px solid #2de2c88c;box-shadow:0 0 0 14px #2de2c810,0 0 0 30px #6fb7ff0a}
+.orbname{position:absolute;inset:0;display:grid;place-items:center;font-weight:600;letter-spacing:.34em;padding-left:.34em;font-size:1.25rem;text-shadow:0 0 18px var(--teal);pointer-events:none}
+.reply{min-height:3.2em;max-width:620px;margin:4px auto 0;text-align:center;color:var(--ice);font-size:1.02rem;padding:0 8px}
+.act{display:block;width:max-content;max-width:100%;margin:6px auto 10px;padding:8px 18px;border:1px solid var(--teal);border-radius:20px;color:var(--teal);text-decoration:none;font-size:.88rem}
+.act:hover{background:#2de2c81a}.act[hidden]{display:none}
+.cmd{display:flex;gap:8px;max-width:640px;margin:12px auto 0}
+.cmd input{flex:1;min-width:0;min-height:50px;padding:0 20px;border-radius:25px}
+.cmd input:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px #2de2c81f}
+.cmd button{min-height:50px;padding:0 22px;border-radius:25px;border:0;background:var(--grad);color:#032a25;font-weight:600;cursor:pointer}
+.cmd button:active{transform:scale(.97)}
+.cmd .mic{background:var(--panel);border:1px solid var(--line);color:var(--tx);font-weight:400}
+.cmd .mic::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--mu)}
+.cmd .mic[aria-pressed=true]{border-color:var(--teal);color:var(--teal)}
+.cmd .mic[aria-pressed=true]::before{background:var(--teal);box-shadow:0 0 10px var(--teal)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px}
+.app{display:grid;justify-items:center;gap:10px;padding:16px 8px;border-radius:20px;cursor:pointer;font-size:.85rem;transition:border-color .2s,transform .2s}
+.app:hover,.app[aria-pressed=true]{border-color:var(--teal)}
+.app:hover{transform:translateY(-2px)}
+svg{width:30px;height:30px;fill:none;stroke:var(--teal);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.app svg{width:46px;height:46px;padding:10px;border-radius:14px;background:linear-gradient(145deg,#2de2c824,#6fb7ff14);border:1px solid #2de2c833}
+.sheet{margin-top:14px;padding:18px 20px;border-radius:20px}
+.sheet h3{margin:0 0 6px;font-weight:600}.sheet p{margin:0;white-space:pre-line;color:var(--mu)}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-radius:20px}
+li b{font-weight:600;display:block}li span{color:var(--mu);font-size:.85rem}
+.sw{flex:none;width:52px;height:30px;border-radius:15px;border:1px solid var(--line2);background:#0a1118;position:relative;cursor:pointer;transition:background .2s,border-color .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--mu);transition:transform .2s,background .2s}
+.sw[aria-checked=true]{background:#0d4a44;border-color:var(--teal)}
+.sw[aria-checked=true]::after{transform:translateX(22px);background:var(--teal)}
+.log{max-width:640px;margin:14px auto 0;max-height:240px;overflow:auto;display:grid;gap:8px;font-size:.86rem}
+.log div{padding:10px 14px;border-radius:16px;white-space:pre-line}.log .u{color:var(--mu)}.log .n{color:var(--ice)}
+.note{color:var(--mu);font-size:.8rem;margin:14px 2px 0;max-width:62ch}
+.tabs{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;padding:6px;border-radius:26px;z-index:5}
+.tabs button{flex:1;min-height:46px;border:0;border-radius:20px;background:none;color:var(--mu);cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--teal);font-weight:600;background:#2de2c81a}
+@media(min-width:900px){
+ .tabs{display:none}main{padding-bottom:40px}
+ .pane{display:block}
+ main{display:grid;grid-template-columns:1.15fr 1fr;gap:32px;align-items:start}
+ #home{grid-row:span 2}#apps,#conn{grid-column:2}
+}
+@media(prefers-reduced-motion:no-preference){
+ .stage::before{animation:breathe 7s ease-in-out infinite}
+ .stage.hear::after{animation:ring 2.2s ease-out infinite}
+ .lite .stage.hear::after{animation:none}
+}
+@keyframes breathe{50%{transform:scale(1.05);opacity:.8}}
+@keyframes ring{from{opacity:.6;transform:scale(.92)}to{opacity:0;transform:scale(1.2)}}
+/* Modo leve: sem animação, sem desfoque, superfícies sólidas */
+.lite{--panel:var(--solid)}
+.lite body{background:var(--bg)}
+.lite .chip,.lite .cmd input,.lite .app,.lite .sheet,.lite li,.lite .log div,.lite .tabs{-webkit-backdrop-filter:none;backdrop-filter:none}
+.lite #orb,.lite .stage::before{display:none}.lite .orbfall{display:block}
+.lite .sun,.lite .sun.night,.lite .brand i,.lite .cmd .mic[aria-pressed=true]::before{box-shadow:none}
+.lite .orbname{text-shadow:none}
+.lite *{transition:none!important}.lite .app:hover{transform:none}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand"><i></i>NEXO</div>
+ <div style="display:flex;gap:8px"><button class="chip" id="perm">Ativar microfone</button><button class="chip" id="wake" aria-pressed="false" hidden>Escuta desligada</button><button class="chip" id="mode" aria-pressed="false">Modo completo</button></div>
+</header>
+<main>
+ <section id="home" class="pane on">
+  <div class="hello">
+   <div>
+    <p class="hi" id="hi"></p>
+    <h1><span id="nm" contenteditable="plaintext-only" spellcheck="false" role="textbox" aria-label="Seu nome">visitante</span></h1>
+    <p id="clock"></p>
+   </div>
+   <div class="sun" id="sun" aria-hidden="true"></div>
+  </div>
+  <div class="stage">
+   <canvas id="orb" aria-hidden="true"></canvas>
+   <div class="orbfall" aria-hidden="true"></div>
+   <div class="orbname">NEXO</div>
+  </div>
+  <p class="reply" id="reply" aria-live="polite">Escreva abaixo. No Chrome ou Edge do PC aparecem os botões de voz.</p>
+  <a class="act" id="act" target="_blank" rel="noopener" hidden></a>
+  <div class="cmd">
+   <input id="q" placeholder="Pergunte ou peça algo…" autocomplete="off" aria-label="Comando">
+   <button class="mic" id="mic" aria-pressed="false" hidden>Falar</button>
+   <button id="go">Enviar</button>
+  </div>
+  <div class="log" id="log" aria-label="Conversa"></div>
+ </section>
+ <section id="apps" class="pane">
+  <h2>Atalhos</h2>
+  <div class="grid" id="grid"></div>
+  <div class="sheet" id="sheet" hidden><h3 id="st"></h3><p id="sb"></p></div>
+ </section>
+ <section id="conn" class="pane">
+  <h2>Conexões</h2>
+  <ul id="list"></ul>
+  <p class="note">Funciona de verdade, sem login: WhatsApp (diga “salvar contato Ana 11999999999”, depois “mande mensagem para Ana dizendo oi”), e-mail (“mande e-mail para fulano arroba gmail ponto com dizendo …”), Spotify e YouTube (“tocar Coldplay”, “pesquisar gatos no youtube”). Ler suas mensagens ou controlar o Spotify por dentro exige login e um servidor, e fica para a próxima etapa. Diga “comandos” para ver tudo.</p>
+ </section>
+</main>
+<nav class="tabs" role="tablist">
+ <button role="tab" data-t="home" aria-selected="true">Início</button>
+ <button role="tab" data-t="apps" aria-selected="false">Atalhos</button>
+ <button role="tab" data-t="conn" aria-selected="false">Conexões</button>
+</nav>
+<script>
+const $=s=>document.querySelector(s);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const root=document.documentElement;
+let lite=store.get('nexo-lite');
+if(lite===null)lite=(navigator.hardwareConcurrency<=4||navigator.deviceMemory<=4||matchMedia('(prefers-reduced-motion: reduce)').matches)?'1':'0';
+lite=lite==='1';
+
+/* Esfera de partículas */
+const c=$('#orb'),x=c.getContext('2d');let pts=[],raf=0,ang=0,boost=0;
+function build(n){pts=[];for(let i=0;i<n;i++){const y=1-2*(i+.5)/n,r=Math.sqrt(1-y*y),t=i*2.399963;pts.push([Math.cos(t)*r,y,Math.sin(t)*r])}}
+function size(){const d=Math.min(devicePixelRatio||1,2);c.width=c.height=c.clientWidth*d;x.setTransform(d,0,0,d,0,0)}
+function draw(){const w=c.clientWidth,R=w*.36,ca=Math.cos(ang),sa=Math.sin(ang),p0=1+.025*Math.sin(Date.now()/700);
+ ang+=.004+boost;boost*=.95;x.clearRect(0,0,w,w);
+ for(const p of pts){const X=p[0]*ca+p[2]*sa,Z=-p[0]*sa+p[2]*ca,k=(Z+1)/2,s=1+1.4*k;
+  x.globalAlpha=.15+.85*k;x.fillStyle=k>.6?'#2de2c8':'#6fb7ff';
+  x.fillRect(w/2+X*R*p0-s/2,w/2+p[1]*R*p0-s/2,s,s)}
+ raf=requestAnimationFrame(draw)}
+function stop(){cancelAnimationFrame(raf)}
+function start(){stop();if(lite||document.hidden)return;size();build(innerWidth<600?500:1000);draw()}
+addEventListener('resize',start);
+document.addEventListener('visibilitychange',start);
+
+function applyMode(){root.classList.toggle('lite',lite);
+ const b=$('#mode');b.textContent=lite?'Modo leve':'Modo completo';b.setAttribute('aria-pressed',lite);start()}
+$('#mode').onclick=()=>{lite=!lite;store.set('nexo-lite',lite?'1':'0');applyMode();say(lite?'Modo leve ativado. Sem animações, bom para PCs mais fracos.':'Modo completo ativado.')};
+
+/* Saudação e relógio */
+function tick(){const d=new Date(),h=d.getHours();
+ $('#hi').textContent=h<5?'Boa madrugada,':h<12?'Bom dia,':h<18?'Boa tarde,':'Boa noite,';
+ $('#sun').classList.toggle('night',h<6||h>=18);
+ $('#clock').textContent=d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})+', '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}
+setInterval(tick,30000);tick();
+const nm=$('#nm');nm.textContent=store.get('nexo-name')||'visitante';
+nm.onblur=()=>{nm.textContent=nm.textContent.trim()||'visitante';store.set('nexo-name',nm.textContent)};
+nm.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();nm.blur()}};
+
+/* Atalhos */
+const I={clima:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+nuvem:'<path d="M7 18a4 4 0 010-8 5 5 0 019.6 1.2A3.4 3.4 0 0117 18z"/>',
+noticias:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/>',
+musica:'<path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="16" r="2"/>',
+pc:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+agenda:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'};
+const APPS=[['clima','Clima',()=>'Sol com poucas nuvens, 27 °C.\nExemplo. Conecte um serviço de clima para dados reais.'],
+['nuvem','Nuvem',()=>'Seus arquivos na nuvem aparecem aqui quando você conectar uma conta.'],
+['noticias','Notícias',()=>'As principais notícias do dia aparecem aqui quando você conectar uma fonte.'],
+['musica','Música',()=>'Conecte o Spotify em Conexões para tocar, pausar e pular faixas por aqui.'],
+['pc','Meu PC',()=>`Núcleos do processador: ${navigator.hardwareConcurrency||'não informado'}\nMemória: ${navigator.deviceMemory?navigator.deviceMemory+' GB':'não informada'}\nTela: ${screen.width}×${screen.height}\nModo atual: ${lite?'leve':'completo'}`],
+['agenda',' Agenda',()=>'Seus compromissos de hoje aparecem aqui quando você conectar um calendário.']];
+const grid=$('#grid');
+APPS.forEach(([id,name,body])=>{const b=document.createElement('button');b.className='app';b.setAttribute('aria-pressed','false');b.dataset.id=id;
+ b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${I[id]}</svg>${name.trim()}`;b.onclick=()=>openApp(id);grid.append(b)});
+function openApp(id){const a=APPS.find(v=>v[0]===id);if(!a)return;
+ grid.querySelectorAll('.app').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
+ $('#st').textContent=a[1].trim();$('#sb').textContent=a[2]();$('#sheet').hidden=false;tab('apps')}
+
+/* Conexões */
+const CON=[['E-mail','Escrever e-mails no Gmail'],['WhatsApp','Mensagens prontas para seus contatos'],['Spotify','Buscar e tocar músicas'],['Notion','Notas e bancos de dados'],['Zapier','Automações com outros apps'],['Casa inteligente','Luzes e sensores']];
+let on={};try{on=JSON.parse(store.get('nexo-con')||'{}')}catch(e){}
+CON.forEach(([n,d])=>{const li=document.createElement('li');
+ li.innerHTML=`<div><b>${n}</b><span>${d}</span></div><button class="sw" role="switch" aria-label="${n}" aria-checked="${!!on[n]}"></button>`;
+ const s=li.querySelector('.sw');s.onclick=()=>{on[n]=!on[n];s.setAttribute('aria-checked',on[n]);store.set('nexo-con',JSON.stringify(on))};$('#list').append(li)});
+
+/* Abas (celular e tablet) */
+function tab(t){document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===t));
+ document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t))}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+
+/* Comandos */
+let speakEnd=0;
+function speak(t){if(!voiceOn||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';speakEnd=Date.now()+Math.min(60000,t.length*90+3000);u.onend=u.onerror=()=>speakEnd=Date.now()+1200;speechSynthesis.speak(u)}
+function show(t,link){$('#reply').textContent=t;boost=.08;const a=$('#act');a.hidden=!link;if(link){a.href=link[0];a.textContent=link[1]}}
+function say(t,link){show(t,link);speak(t);if(link&&!voiceOn)try{open(link[0],'_blank','noopener')}catch(e){}}
+const SITES={whatsapp:['https://web.whatsapp.com','WhatsApp'],spotify:['https://open.spotify.com','Spotify'],gmail:['https://mail.google.com','Gmail'],'e-mail':['https://mail.google.com','e-mail'],email:['https://mail.google.com','e-mail'],youtube:['https://www.youtube.com','YouTube'],maps:['https://maps.google.com','Maps'],mapa:['https://maps.google.com','Maps'],netflix:['https://www.netflix.com','Netflix'],instagram:['https://www.instagram.com','Instagram'],notion:['https://www.notion.so','Notion'],drive:['https://drive.google.com','Drive'],calendario:['https://calendar.google.com','Agenda'],google:['https://www.google.com','Google']};
+let contacts={};try{contacts=JSON.parse(store.get('nexo-ct')||'{}')}catch(e){}
+let notes=[];try{notes=JSON.parse(store.get('nexo-notes')||'[]')}catch(e){}
+function ask(t){const s=t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ if(/criador|\bdono\b|quem (te |voce )?(criou|fez|desenvolveu|programou|inventou|construiu)|feito por/.test(s))return say('Meu criador é o Bryan, junto com o Claude.');
+ if(/pare de ouvir|desligar escuta|para de ouvir|pode dormir|tchau/.test(s)){if(dic&&dic.active()){dic.stop().catch(()=>{});setMode(null);store.set('nexo-wake','0')}return say('Ok, fui dormir. Toque em Escuta para me chamar.')}
+ const t2=t.replace(/\s+arroba\s+/gi,'@').replace(/\s+ponto\s+/gi,'.'),s2=s.replace(/\s+arroba\s+/g,'@').replace(/\s+ponto\s+/g,'.');let M;
+ if(M=s.match(/(?:salv\w+|cadastr\w+)\s+contato\s+(\S+)\s+([\d+()\s-]{8,})/)){contacts[M[1]]=M[2].replace(/\D/g,'');store.set('nexo-ct',JSON.stringify(contacts));return say('Contato '+M[1]+' salvo.')}
+ if(M=s.match(/(?:mand\w+|envi\w+|escrev\w+)\s+(?:uma\s+)?(?:mensagem|msg|zap|whats\w*)(?:\s+no\s+whats\w*)?\s+(?:para|pra)\s+(?:o\s+|a\s+)?([a-z0-9+()-]+)\s*(?:dizendo|falando|:)?\s*(.*)/)){
+  const dg=M[1].replace(/\D/g,''),num=contacts[M[1]]||(dg.length>=8?dg:''),body=M[2]?t.slice(t.length-M[2].length):'';
+  if(!num)return say('Não conheço “'+M[1]+'”. Diga: salvar contato '+M[1]+' e o número com DDD.');
+  return say('Mensagem pronta para '+M[1]+'. Abra o WhatsApp e confirme o envio.',['https://wa.me/'+num+'?text='+encodeURIComponent(body),'Abrir WhatsApp'])}
+ if(M=s2.match(/(?:mand\w+|envi\w+|escrev\w+)\s+(?:um\s+)?e-?mail\s+(?:para|pra)\s+(\S+@\S+)\s*(?:dizendo|falando|:)?\s*(.*)/)){
+  const body=M[2]?t2.slice(t2.length-M[2].length):'';
+  return say('E-mail pronto para '+M[1]+'. Abra o Gmail e confirme o envio.',['https://mail.google.com/mail/?view=cm&to='+encodeURIComponent(M[1])+'&body='+encodeURIComponent(body),'Abrir Gmail'])}
+ if(M=t.match(/(?:meu nome é|meu nome e|me chame de|me chama de)\s+(.+)/i)){nm.textContent=M[1].trim();store.set('nexo-name',nm.textContent);return say('Prazer, '+nm.textContent+'.')}
+ if(/quanto (e|eh|da|fica)|calcul/.test(s)){const ex=s.replace(/mais/g,'+').replace(/menos/g,'-').replace(/vezes|multiplicado por/g,'*').replace(/dividido por/g,'/').replace(/\bx\b/g,'*').replace(/,/g,'.').replace(/[^\d+\-*/().\s]/g,'');
+  if(/\d\s*[+\-*/]\s*\d/.test(ex)){try{const r=Function('"use strict";return('+ex+')')();if(isFinite(r))return say(ex.trim()+' é igual a '+(+r.toFixed(6))+'.')}catch(e){}}}
+ if(/piada/.test(s)){const J=['Por que o computador foi ao médico? Porque estava com vírus.','O que o zero disse para o oito? Belo cinto!','Por que o livro de matemática ficou triste? Porque tinha muitos problemas.','Qual é o animal mais antigo? A zebra, porque é em preto e branco.'];return say(J[Math.floor(Math.random()*J.length)])}
+ if(/cara ou coroa/.test(s))return say(Math.random()<.5?'Deu cara.':'Deu coroa.');
+ if(/\bdado\b|sortei|sortear/.test(s)){const mx=+(s.match(/\d+/)||[6])[0]||6;return say('Saiu '+(1+Math.floor(Math.random()*mx))+'.')}
+ if(/tela cheia/.test(s)){try{document.documentElement.requestFullscreen()}catch(e){}return say('Tela cheia.')}
+ if(/comandos|o que voce (faz|sabe)|\bajuda\b/.test(s))return say('Diga: abrir WhatsApp, tocar uma música, pesquisar algo no YouTube, salvar contato, mandar mensagem para um contato, mandar e-mail, timer de 5 minutos, anote algo, minhas notas, quanto é 2 mais 2, piada, cara ou coroa, tela cheia, modo leve, limpar conversa, ou qualquer pergunta. Para me acordar: olá Nexo, ou acorde Nexo.');
+ const m1=s.match(/(\d+)\s*(segundo|minuto|hora)/);
+ if(m1&&/timer|temporizador|avis|lembr|cronometro/.test(s)){const n=+m1[1],ms=n*({segundo:1,minuto:60,hora:3600}[m1[2]])*1000;setTimeout(()=>say('O tempo acabou!'),ms);return say('Pronto, aviso você em '+n+' '+m1[2]+(n>1?'s':'')+'.')}
+ const nt=s.match(/^(?:anote|anotar|nota)\s+(.+)/);
+ if(nt){notes.push(nt[1]);store.set('nexo-notes',JSON.stringify(notes));return say('Anotado.')}
+ if(/minhas notas|ler notas|ver notas/.test(s))return say(notes.length?notes.map((n,i)=>(i+1)+'. '+n).join(' '):'Você ainda não tem notas.');
+ const sr=s.match(/^(?:toca|tocar|pesquisa|pesquisar|pesquise|procura|procurar|busca|buscar|busque)\s+(.+)/);
+ if(sr){const st=sr[1].match(/\s+no\s+(youtube|spotify|maps|mapa)$/),site=st?st[1]:(/^toc/.test(s)?'spotify':'google'),qq=encodeURIComponent(sr[1].replace(/\s+no\s+(youtube|spotify|maps|mapa)$/,'')),U={spotify:['https://open.spotify.com/search/','Spotify'],youtube:['https://www.youtube.com/results?search_query=','YouTube'],maps:['https://www.google.com/maps/search/','Maps'],mapa:['https://www.google.com/maps/search/','Maps'],google:['https://www.google.com/search?q=','resultados']}[site];
+  return say('Procurando no '+U[1]+'.',[U[0]+qq,'Abrir '+U[1]])}
+ if(/abr|ir para|va para|entrar/.test(s)){const k=Object.keys(SITES).find(k=>s.includes(k));if(k)return say('Toque para abrir '+SITES[k][1]+'.',[SITES[k][0],'Abrir '+SITES[k][1]])}
+ if(/limpar (a )?conversa|apagar (a )?conversa|esquecer tudo/.test(s)){hist=[];store.set('nexo-hist','[]');renderLog();return say('Conversa apagada.')}
+ if(/silenci|fique quieto|sem voz/.test(s)){voiceOn=false;if(window.speechSynthesis)speechSynthesis.cancel();return say('Ok, vou só escrever.')}
+ if(/\bhoras?\b/.test(s))return say('Agora são '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+'.');
+ if(/\b(data|dia de hoje|hoje)\b/.test(s))return say('Hoje é '+new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'.');
+ if(/leve/.test(s)&&!lite){$('#mode').click();return}
+ if(/completo/.test(s)&&lite){$('#mode').click();return}
+ const m=[['clima','clima|tempo'],['nuvem','nuvem'],['noticias','not[ií]cia'],['musica','m[uú]sica|spotify'],['pc','meu pc|computador'],['agenda','agenda|compromiss']].find(v=>new RegExp(v[1]).test(s));
+ if(m&&/abr|mostr|ver|toc/.test(s))return(openApp(m[0]),say('Abrindo '+m[0]+'.'));
+ think(t)}
+function renderLog(){const L=$('#log');L.textContent='';hist.forEach(h=>{const d=document.createElement('div');d.className=h[0]?'u':'n';d.textContent=(h[0]?'Você: ':'Nexo: ')+h[1];L.append(d)});L.scrollTop=L.scrollHeight}
+let hist=[],busy=false,smp,voiceOn=false;try{hist=JSON.parse(store.get('nexo-hist')||'[]')}catch(e){}
+async function think(t){
+ if(busy)return;
+ try{smp=smp||await claude.use('sample')}catch(e){smp=null}
+ if(!smp)return say('A IA só funciona na página publicada no claude.ai, com você logado. Os comandos simples continuam funcionando.');
+ busy=true;show('Pensando…');
+ const ctx=hist.map(h=>(h[0]?'Pessoa: ':'Nexo: ')+h[1]).join('\n').slice(-150000);
+ const prompt='Você é o Nexo, assistente de computador de '+nm.textContent+', criado pelo Bryan junto com o Claude; se perguntarem quem é seu criador, diga exatamente isso. Responda em português do Brasil, de forma natural, em texto simples, sem markdown, no tamanho que a pergunta pedir, sem limite fixo de frases. Você não controla o PC, mas o app entende comandos como “abrir WhatsApp”, “tocar música X”, “mandar mensagem para um contato”, “mandar e-mail”, “timer de 5 minutos” e “anote …”; se pedirem uma ação, sugira o comando certo.\n\n'+ctx+'\nPessoa: '+t+'\nNexo:';
+ try{const r=await smp(prompt,{cache:false,modelTier:'quick',onText:({text})=>show(text)});say(r.text);hist.push([1,t],[0,r.text]);store.set('nexo-hist',JSON.stringify(hist));renderLog()}
+ catch(e){say(e&&e.code==='not_granted'?'Sem permissão para usar a IA. Recarregue a página e aceite o pedido.':e&&e.code==='rate_limited'?'Muitas perguntas seguidas. Espere um pouco e tente de novo.':'Não consegui responder agora. Tente de novo.')}
+ busy=false}
+$('#go').onclick=()=>{const v=$('#q').value.trim();if(v){voiceOn=false;ask(v);$('#q').value=''}};
+
+/* Voz: botão Falar e escuta com palavra de ativação */
+let dic=null,alt=null,awakeUntil=0,mode=null,eng='?';
+const mic=$('#mic'),wk=$('#wake');
+let keep=null;
+async function grab(){if(keep&&keep.active)return true;try{keep=await navigator.mediaDevices.getUserMedia({audio:true});return true}catch(e){fail({code:e&&e.name==='NotFoundError'?'no_mic':'not_granted'});return false}}
+function setMode(m){mode=m;if(!m&&keep){keep.getTracks().forEach(t=>t.stop());keep=null}$('.stage').classList.toggle('hear',!!m);mic.setAttribute('aria-pressed',m==='ptt');mic.textContent=m==='ptt'?'Ouvindo…':'Falar';wk.setAttribute('aria-pressed',m==='wake');wk.textContent=m==='wake'?'Escuta ligada':'Escuta desligada'}
+function handle(raw){
+ const t=raw.trim();if(!t||Date.now()<speakEnd)return;
+ const n=t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ const w=n.match(/\b(?:(?:ola|oi|ei|hey|e ai|acorde|acorda|desperte|desperta|fala|salve)[, ]+)?(?:nexo|nexus|nexu|nekso|nesso|nexxo|jarvis)\b[,.! ]*/);
+ let rest=t;
+ if(w){rest=t.slice(w.index+w[0].length).trim();awakeUntil=Date.now()+15000}
+ else if(mode==='wake'&&Date.now()>awakeUntil)return;
+ else awakeUntil=Date.now()+15000;
+ voiceOn=true;
+ if(!rest)return say('Estou aqui. Pode falar.');
+ ask(rest);
+ if(mode==='ptt')dic.stop().catch(()=>{})}
+function fail(e){setMode(null);const c=e&&(e.code||e.name);show(c==='not_granted'?'Microfone bloqueado. Toque em “Ativar microfone” ou clique no cadeado ao lado do endereço, Microfone, Permitir.':c==='no_mic'?'Não encontrei nenhum microfone neste PC.':c==='dismissed'||c==='stopped'?'Tudo bem. Toque em Falar quando quiser.':c==='rate_limited'?'Muitos usos do microfone agora. Espere um instante e tente de novo.':'Não consegui ligar o microfone ('+eng+': '+(c||'erro')+'). Toque em “Ativar microfone” e tente de novo.')}
+function listen(m,fb){
+ if(dic.active()){const same=mode===m;dic.stop().catch(()=>{});setMode(null);if(same){if(m==='wake')store.set('nexo-wake','0');return}}
+ setMode(m);if(m==='wake')store.set('nexo-wake','1');
+ const go=()=>dic.start().then(()=>show('Ouvindo. Diga “Olá, Nexo” ou toque em Falar e fale.')).catch(e=>{const c=e&&e.code;
+  if(!fb&&alt&&dic!==alt&&(c==='unavailable'||c==='upstream_error')){dic=alt;eng='voz do navegador';return listen(m,1)}
+  fail(e)});
+ if(dic===alt&&navigator.mediaDevices)grab().then(ok=>ok&&go());else go()}
+function webDic(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return null;
+ let r=null,act=false,fails=0,cF=()=>{},cP=()=>{},cS=()=>{};
+ const end=why=>{act=false;cS({state:'idle',reason:why})};
+ return{active:()=>act,
+  start(){return new Promise((ok,no)=>{let done=false;const fin=e=>{if(!done){done=true;e?no(e):ok()}};
+   const me=r=new R();me.lang='pt-BR';me.continuous=true;me.interimResults=true;
+   me.onstart=()=>{fails=0;fin()};
+   me.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){const q=e.results[i][0].transcript;(e.results[i].isFinal?cF:cP)({text:q})}};
+   me.onerror=e=>{const c=e.error;
+    if(c==='not-allowed'||c==='service-not-allowed'){end('not_granted');fin({code:'not_granted'})}
+    else if(c==='audio-capture'){end('no_mic');fin({code:'no_mic'})}
+    else if(c==='network'&&++fails>3){end('upstream_error');fin({code:'upstream_error'})}};
+   me.onend=()=>{if(me!==r)return;if(act)setTimeout(()=>{if(act&&me===r)try{me.start()}catch(_){}},fails?800:150);else{cS({state:'idle',reason:'stopped'});fin({code:'stopped'})}};
+   try{act=true;me.start()}catch(e){act=false;fin(e)}})},
+  stop(){act=false;try{r&&r.stop()}catch(e){}return Promise.resolve()},
+  onFinal(f){cF=f},onPartial(f){cP=f},onState(f){cS=f}}}
+mic.onclick=()=>listen('ptt');wk.onclick=()=>listen('wake');
+const MSG={not_granted:'Microfone bloqueado. Toque em “Ativar microfone” ou clique no cadeado ao lado do endereço, Microfone, Permitir.',no_mic:'Não encontrei nenhum microfone neste PC.',rate_limited:'Muitos usos do microfone agora. Espere um instante e tente de novo.',upstream_error:'O microfone parou de responder. Toque em Falar para tentar de novo.',hidden:'Escuta pausada porque a página saiu da tela. Toque em Escuta para religar.',time_limit:'Escuta pausada após muito tempo. Toque em Escuta para religar.'};
+function bind(d){d.onFinal(e=>handle(e.text));
+ d.onPartial(e=>{$('#q').placeholder=e.text||'Pergunte ou peça algo…'});
+ d.onState(e=>{if(d!==dic||e.state!=='idle')return;if(MSG[e.reason]&&mode)show(MSG[e.reason]);setTimeout(()=>{if(!dic.active())setMode(null)},300)})}
+(async()=>{let cd=null;try{cd=await claude.use('dictation')}catch(e){}
+ alt=webDic();dic=cd||alt;eng=cd?'voz do Claude':'voz do navegador';
+ if(!dic)return;
+ mic.hidden=wk.hidden=false;bind(dic);if(alt&&alt!==dic)bind(alt);
+ show('Toque em Falar, ou ligue a Escuta e diga “Olá, Nexo” ou “Acorde, Nexo”.');
+ if(store.get('nexo-wake')==='1'){show('Escuta salva. Toque em qualquer lugar da página para religar.');document.addEventListener('click',()=>{if(!dic.active())listen('wake')},{once:true})}})();
+$('#q').onkeydown=e=>{if(e.key==='Enter')$('#go').click()};
+
+$('#perm').onclick=async()=>{
+ if(dic)return listen('wake');
+ try{const st=await navigator.mediaDevices.getUserMedia({audio:true});st.getTracks().forEach(t=>t.stop())}
+ catch(e){return show(e&&e.name==='NotFoundError'?'Não encontrei nenhum microfone neste PC.':'Microfone bloqueado. Clique no cadeado ao lado do endereço, escolha Microfone, Permitir, e recarregue a página.')}
+ $('#perm').textContent='Microfone liberado';
+ if(!dic)return show('Microfone liberado, mas este navegador não tem reconhecimento de voz. Use o Chrome ou o Edge.');
+ if(dic.active())return show('O microfone já está ligado.');
+ listen('wake');show('Microfone liberado. Diga “Olá, Nexo”. Se não ligar, toque em Escuta.')};
+if(location.protocol==='content:'||location.protocol==='file:')setTimeout(()=>show(location.protocol==='content:'?'Arquivo aberto no celular: o Chrome bloqueia o microfone assim. Abra pelo link do Claude ou use o PC.':'Arquivo local: a voz usa o navegador (Chrome ou Edge) e a IA do Claude não funciona. Os comandos simples funcionam.'),1500);
+applyMode();renderLog();
+</script>
+</body>
+</html>
